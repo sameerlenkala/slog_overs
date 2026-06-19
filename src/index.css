@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --color-primary: #573DAB;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #F3F1F9;
+  --color-secondary-foreground: #573DAB;
+  --color-accent: #4F46E5;
+  --color-accent-foreground: #ffffff;
+  --color-muted: #F3F4F6;
+  --color-muted-foreground: #6B7280;
+  --color-destructive: #F2353C;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #E5E7EB;
+  --color-input: #E5E7EB;
+  --color-ring: #573DAB;
+  --color-background: #F9FAFB;
+  --color-foreground: #111827;
+  --color-card: #ffffff;
+  --color-card-foreground: #111827;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #111827;
+
+  /* Winnify brand tokens */
+  --color-w-purple: #573DAB;
+  --color-w-indigo: #4F46E5;
+  --color-w-blue: #48AABE;
+  --color-w-green: #88B033;
+  --color-w-orange: #ED9035;
+  --color-w-red: #F2353C;
+  --color-w-pink: #EA446B;
+  --color-w-amber: #F59E0B;
+
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  font-family: var(--font-body);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: rgba(87, 61, 171, 0.15);
+  color: #573DAB;
+}
+
+/* ── Dark Mode Overrides ──────────────────────────────────────── */
+.dark {
+  --color-background: #0f0f11;
+  --color-foreground: #e4e4e7;
+  --color-card: #18181b;
+  --color-card-foreground: #e4e4e7;
+  --color-popover: #18181b;
+  --color-popover-foreground: #e4e4e7;
+  --color-muted: #27272a;
+  --color-muted-foreground: #a1a1aa;
+  --color-border: #2e2e33;
+  --color-input: #2e2e33;
+  --color-secondary: #27272a;
+  --color-secondary-foreground: #a78bfa;
+  --color-primary: #7c5cc8;
+  --color-primary-foreground: #ffffff;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-ring: #7c5cc8;
+  color-scheme: dark;
+}
+
+.dark body,
+.dark {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Challenge Timeline Styles - Redesigned */
+.challenge-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Timeline vertical line - continuous background line */
+.challenge-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-border);
+  border-radius: 1px;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.marker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 10px;
+  border: 2px solid var(--color-card);
+  transition: transform 0.2s ease;
+}
+
+.marker-dot.locked {
+  background: var(--color-muted);
+  border-color: var(--color-border);
+}
+
+.marker-dot.active {
+  background: var(--color-primary);
+  width: 16px;
+  height: 16px;
+  margin-top: 8px;
+  border: 3px solid var(--color-card);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.marker-dot.completed {
+  background: var(--color-primary);
+  border-color: var(--color-card);
+  box-shadow: 0 0 0 1.5px var(--color-primary);
+}
+
+.marker-dot.missed {
+  background: var(--color-w-red);
+  border-color: var(--color-card);
+  box-shadow: 0 0 0 1.5px var(--color-w-red);
+}
+
+.marker-line {
+  flex: 1;
+  width: 2px;
+  min-height: 20px;
+  margin-top: 4px;
+}
+
+/* Colored segments that overlay the background line */
+.timeline-item.completed .marker-line {
+  background: var(--color-primary);
+}
+
+.timeline-item.active .marker-line {
+  background: linear-gradient(to bottom, var(--color-primary) 0%, var(--color-border) 100%);
+}
+
+.timeline-item.missed .marker-line {
+  background: var(--color-w-red);
+}
+
+.timeline-item.locked .marker-line {
+  background: transparent;
+}
+
+.timeline-item:last-child .marker-line {
+  display: none;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.timeline-content > div {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-content > div:hover {
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .challenge-timeline::before {
+    left: 13px;
+  }
+  
+  .timeline-item {
+    gap: 10px;
+  }
+  
+  .timeline-marker {
+    width: 28px;
+  }
+  
+  .marker-dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 12px;
+  }
+  
+  .marker-dot.active {
+    width: 14px;
+    height: 14px;
+    margin-top: 10px;
+  }
+}
